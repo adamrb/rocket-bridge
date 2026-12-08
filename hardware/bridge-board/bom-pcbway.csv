@@ -1,0 +1,42 @@
+Line#,Quantity,Reference Designator,Part Number,Part Description,Package,Type,Manufacturer Name,Manufacturer Part Number,Distributor Part Number (LCSC)
+1,5,"C1 C2 C8 C10 C17","CL10A105KB8NNNC","1u; 0603 X5R 50 V; any equivalent",C_0603_1608Metric,Surface mount,"Samsung","CL10A105KB8NNNC",C15849
+2,8,"C3 C6 C7 C9 C15 C18 C19 C20","CL10B104KB8NNNC","100n; 0603 X7R 50 V; any equivalent",C_0603_1608Metric,Surface mount,"Samsung","CL10B104KB8NNNC",C14663
+3,1,"C4","CL10B224KO8NNNC","220n; 0603 X7R 16 V 10 %; any equivalent",C_0603_1608Metric,Surface mount,"Samsung","CL10B224KO8NNNC",
+4,2,"C5 C11","CC0805KKX5R9BB225","2u2; 0805 X5R or X7R, 10 V or more; any equivalent",C_0805_2012Metric,Surface mount,"Yageo","CC0805KKX5R9BB225",C326581
+5,1,"C12","CL21A226MAQNNNE","22u; 0805 X5R 25 V (10 V or more needed); any equivalent",C_0805_2012Metric,Surface mount,"Samsung","CL21A226MAQNNNE",C45783
+6,2,"C13 C14","CL21A475KAQNNNE","4u7; 0805 X5R 25 V (16 V or more needed); any equivalent",C_0805_2012Metric,Surface mount,"Samsung","CL21A475KAQNNNE",C1779
+7,1,"C16","CL21A106KAYNNNE","10u; 0805 X5R 25 V; any equivalent",C_0805_2012Metric,Surface mount,"Samsung","CL21A106KAYNNNE",C15850
+8,2,"D1 D3","XL-1608UGC-04","green: machine 5 V; green",LED_0603_1608Metric,Surface mount,"XINGLIGHT","XL-1608UGC-04",C965804
+9,1,"D2","XL-1608UOC-06","amber: ESP in line; orange",LED_0603_1608Metric,Surface mount,"XINGLIGHT","XL-1608UOC-06",C965800
+10,1,"D4","KT-0603R","red: status; red; any red 0603 LED",LED_0603_1608Metric,Surface mount,"Hubei KENTO","KT-0603R",C2286
+11,1,"D5","B5819W","1 A Schottky; SOD-123 Schottky, 1 A 40 V",D_SOD-123,Surface mount,"any","B5819W",C8598
+12,1,"D6","BAT54S,215","BAT54S; any BAT54S in SOT-23 will do",SOT-23,Surface mount,"Nexperia","BAT54S,215",C47546
+13,1,"F1","SMD1812P300TF/16","3A hold; 3 A hold, 16 V",Fuse_1812_4532Metric,Surface mount,"RUILON","SMD1812P300TF/16",C702820
+14,1,"J1","USB1046-GF-0190-L-B-A","USB-A socket: MACHINE; GCT marks it not recommended for new designs; fine for one board",USB_A_Receptacle_GCT_USB1046,Hybrid,"GCT","USB1046-GF-0190-L-B-A",C6307429
+15,1,"J2","USB1046-GF-0190-L-B-A","USB-A socket: DISPLAY; as J1",USB_A_Receptacle_GCT_USB1046,Hybrid,"GCT","USB1046-GF-0190-L-B-A",C6307429
+16,2,"J3 J4","TYPE-C-31-M-12","USB-C: POWER IN; solder the four shell stakes",USB_C_Receptacle_HRO_TYPE-C-31-M-12,Hybrid,"Korean Hroparts Elec","TYPE-C-31-M-12",C165948
+17,2,"J5 J6","SM04B-SRSS-TB(LF)(SN)","I2C (Qwiic)",JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,Surface mount,"JST","SM04B-SRSS-TB(LF)(SN)",C160404
+18,1,"J7","S4B-PH-SM4-TB(LF)(SN)","I2C on JST-PH: level sensor, 1 m cable",JST_PH_S4B-PH-SM4-TB_1x04-1MP_P2.00mm_Horizontal,Surface mount,"JST","S4B-PH-SM4-TB(LF)(SN)",C265102
+19,1,"J8","61300311021","UART0: GND TX RX; right-angle 1x3 pin header, 2.54 mm; any equivalent. Through-hole: fit it",PinHeader_1x03_P2.54mm_Horizontal,Thru-hole,"Wurth Elektronik","61300311021",
+20,1,"J9","61301211021","Expansion: screen (SPI), sensors; right-angle 1x12 pin header, 2.54 mm; any equivalent. Through-hole: fit it",PinHeader_1x12_P2.54mm_Horizontal,Thru-hole,"Wurth Elektronik","61301211021",
+21,5,"R1 R18 R19 R33 R34","0603WAF1003T5E","100k; 0603 1 %; any equivalent",R_0603_1608Metric,Surface mount,"Uniroyal","0603WAF1003T5E",C25803
+22,1,"R2","0603WAF4700T5E","470R; 0603 1 %; any equivalent; LCSC number not looked up",R_0603_1608Metric,Surface mount,"Uniroyal","0603WAF4700T5E",
+23,3,"R3 R11 R32","0603WAF1001T5E","1k; 0603 1 %; any equivalent",R_0603_1608Metric,Surface mount,"Uniroyal","0603WAF1001T5E",C21190
+24,1,"R4","0603WAF1203T5E","120k; 0603 1 %; any equivalent; LCSC number not looked up",R_0603_1608Metric,Surface mount,"Uniroyal","0603WAF1203T5E",
+25,3,"R5 R8 R9","0603WAF1000T5E","100R; 0603 1 %; any equivalent",R_0603_1608Metric,Surface mount,"Uniroyal","0603WAF1000T5E",C22775
+26,8,"R6 R21 R24 R25 R26 R27 R28 R35","0603WAF1002T5E","10k; 0603 1 %; any equivalent",R_0603_1608Metric,Surface mount,"Uniroyal","0603WAF1002T5E",C25804
+27,1,"R7","0603WAF2002T5E","20k; 0603 1 %; any equivalent",R_0603_1608Metric,Surface mount,"Uniroyal","0603WAF2002T5E",C4184
+28,4,"R10 R29 R30 R31","0603WAF2201T5E","2k2; 0603 1 %; any equivalent",R_0603_1608Metric,Surface mount,"Uniroyal","0603WAF2201T5E",C4190
+29,4,"R12 R13 R14 R15","0603WAF3300T5E","330R; 0603 1 %; any equivalent; LCSC number not looked up",R_0603_1608Metric,Surface mount,"Uniroyal","0603WAF3300T5E",
+30,2,"R16 R17","0603WAF5101T5E","5k1; 0603 1 %; any equivalent",R_0603_1608Metric,Surface mount,"Uniroyal","0603WAF5101T5E",C23186
+31,1,"R20","RT0603DRE07100KL","100k 0.5%; 0603 thin film, 0.5 %, 100 ppm or better: sets U7's current limit and CC currents",R_0603_1608Metric,Surface mount,"Yageo","RT0603DRE07100KL",
+32,1,"SW1","JS202011JCQN","AUTO / BYPASS",SW_DPDT_CK_JS202011JCQN,Surface mount,"C&K","JS202011JCQN",C221665
+33,2,"SW2 SW3","SKRTLAE010","RESET; side push",SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010,Hybrid,"Alps Alpine","SKRTLAE010",C110293
+34,1,"U1","AP2112K-3.3TRG1","AP2112K-3.3",SOT-23-5,Surface mount,"Diodes Inc","AP2112K-3.3TRG1",C51118
+35,1,"U2","ISO7762DWR","ISO7762DW; exactly this one: the plain part, never ISO7762F (its outputs default low)",SOIC-16W_7.5x10.3mm_P1.27mm,Surface mount,"Texas Instruments","ISO7762DWR",C5216456
+36,1,"U3","SN74LVC1G17DBVR","SN74LVC1G17DBV; LCSC stock 1 on the mirror; C19829662 is the same number, maker not read",SOT-23-5,Surface mount,"Texas Instruments","SN74LVC1G17DBVR",C7836
+37,1,"U4","SN74LVC1G3157DBVR","SN74LVC1G3157DBV",SOT-23-6,Surface mount,"Texas Instruments","SN74LVC1G3157DBVR",C10426
+38,1,"U5","AP7361C-33E-13","AP7361C-33E; exactly this one: the -33ER has the pins reversed and must not be substituted",SOT-223-3_TabPin2,Surface mount,"Diodes Inc","AP7361C-33E-13",C500795
+39,1,"U6","ESP32-S3-WROOM-1-N16R8","ESP32-S3-WROOM-1-N16R8",ESP32-S3-WROOM-1,Surface mount,"Espressif","ESP32-S3-WROOM-1-N16R8",C2913202
+40,1,"U7","TPS25821DSSR","TPS25821DSSR; WSON-12 3x2 mm; LCSC showed it out of stock on 2026-12-04",WSON-12-1EP_3x2mm_P0.5mm_EP1x2.65,Surface mount,"Texas Instruments","TPS25821DSSR",C2861545
+41,1,"U8","USBLC6-2SC6","USBLC6-2SC6",SOT-23-6,Surface mount,"STMicroelectronics","USBLC6-2SC6",C7519

@@ -1,0 +1,8 @@
+route.dsn
+route.ses
+place.svg
+*.kicad_prl
+fp-info-cache
+*-backups/
+logs/
+freerouting.json

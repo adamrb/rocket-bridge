@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1600 1060" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<rect width="1600" height="1060" fill="#ffffff"/>
+<text x="40" y="52" font-size="28" font-weight="700" fill="#1f2328" text-anchor="start">Step C: route D- through the ESP so it can press buttons</text>
+<text x="40" y="82" font-size="16" font-weight="500" fill="#667085" text-anchor="start">Machine OFF while changing wires. Only the D- wiring changes; wires 1, 3, 4 and everything else stay exactly as they are.</text>
+<rect x="40" y="108" width="288" height="74" rx="12" fill="#f6f7f9" stroke="#d0d5dd" stroke-width="1.5"/>
+<circle cx="70" cy="145" r="14" fill="#3b6fd8" stroke="#ffffff" stroke-width="2.5"/>
+<text x="70" y="150" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="96" y="140" font-size="16" font-weight="700" fill="#1f2328" text-anchor="start">Solder one pin</text>
+<text x="96" y="162" font-size="12" font-weight="500" fill="#667085" text-anchor="start">isolator 2, VOA pad</text>
+<rect x="344" y="108" width="288" height="74" rx="12" fill="#f6f7f9" stroke="#d0d5dd" stroke-width="1.5"/>
+<circle cx="374" cy="145" r="14" fill="#3b6fd8" stroke="#ffffff" stroke-width="2.5"/>
+<text x="374" y="150" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="400" y="140" font-size="16" font-weight="700" fill="#1f2328" text-anchor="start">Remove wire 2</text>
+<text x="400" y="162" font-size="12" font-weight="500" fill="#667085" text-anchor="start">MALE D- to FEMALE D-</text>
+<rect x="648" y="108" width="288" height="74" rx="12" fill="#f6f7f9" stroke="#d0d5dd" stroke-width="1.5"/>
+<circle cx="678" cy="145" r="14" fill="#3b6fd8" stroke="#ffffff" stroke-width="2.5"/>
+<text x="678" y="150" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="704" y="140" font-size="16" font-weight="700" fill="#1f2328" text-anchor="start">Move wire 10</text>
+<text x="704" y="162" font-size="12" font-weight="500" fill="#667085" text-anchor="start">from MALE D- to FEMALE D-</text>
+<rect x="952" y="108" width="288" height="74" rx="12" fill="#f6f7f9" stroke="#d0d5dd" stroke-width="1.5"/>
+<circle cx="982" cy="145" r="14" fill="#3b6fd8" stroke="#ffffff" stroke-width="2.5"/>
+<text x="982" y="150" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="1008" y="140" font-size="16" font-weight="700" fill="#1f2328" text-anchor="start">Add wire 21</text>
+<text x="1008" y="162" font-size="12" font-weight="500" fill="#667085" text-anchor="start">ISO 2 VOA to MALE D- (M-F)</text>
+<rect x="1256" y="108" width="288" height="74" rx="12" fill="#f6f7f9" stroke="#d0d5dd" stroke-width="1.5"/>
+<circle cx="1286" cy="145" r="14" fill="#3b6fd8" stroke="#ffffff" stroke-width="2.5"/>
+<text x="1286" y="150" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<text x="1312" y="140" font-size="16" font-weight="700" fill="#1f2328" text-anchor="start">Machine ON</text>
+<text x="1312" y="162" font-size="12" font-weight="500" fill="#667085" text-anchor="start">tap the screen: it must still work</text>
+<rect x="262" y="225" width="230" height="290" rx="12" fill="#ffffff" stroke="#d0d5dd" stroke-width="1.5"/>
+<text x="380" y="252" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle">USB-A MALE breakout</text>
+<text x="380" y="270" font-size="12" font-weight="500" fill="#667085" text-anchor="middle">machine side (board)</text>
+<rect x="988" y="225" width="230" height="290" rx="12" fill="#ffffff" stroke="#d0d5dd" stroke-width="1.5"/>
+<text x="1100" y="252" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle">USB-A FEMALE breakout</text>
+<text x="1100" y="270" font-size="12" font-weight="500" fill="#667085" text-anchor="middle">display side</text>
+<g opacity="0.35">
+<polyline points="488,281 992,281" fill="none" stroke="#ffffff" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="488,281 992,281" fill="none" stroke="#e5484d" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<circle cx="740" cy="281" r="14" fill="#e5484d" stroke="#ffffff" stroke-width="2.5"/>
+<text x="740" y="286" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<g opacity="0.35">
+<polyline points="488,401 992,401" fill="none" stroke="#ffffff" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="488,401 992,401" fill="none" stroke="#2f9e66" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<circle cx="740" cy="401" r="14" fill="#2f9e66" stroke="#ffffff" stroke-width="2.5"/>
+<text x="740" y="406" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<g opacity="0.35">
+<polyline points="488,461 992,461" fill="none" stroke="#ffffff" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="488,461 992,461" fill="none" stroke="#24292f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<circle cx="740" cy="461" r="14" fill="#24292f" stroke="#ffffff" stroke-width="2.5"/>
+<text x="740" y="466" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<g opacity="0.5">
+<polyline points="488,341 992,341" fill="none" stroke="#ffffff" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="488,341 992,341" fill="none" stroke="#8b929c" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 8"/>
+<polyline points="488,341 992,341" fill="none" stroke="#c9ced6" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 8"/>
+</g>
+<line x1="715" y1="320" x2="765" y2="362" stroke="#d92d20" stroke-width="5" stroke-linecap="round"/>
+<line x1="765" y1="320" x2="715" y2="362" stroke="#d92d20" stroke-width="5" stroke-linecap="round"/>
+<text x="740" y="310" font-size="13" font-weight="700" fill="#d92d20" text-anchor="middle">wire 2: REMOVE</text>
+<rect x="452" y="270" width="36" height="40" rx="5" fill="#2e7d32" stroke="#1b5e20"/>
+<circle cx="470" cy="290" r="9" fill="#cfd8dc" stroke="#78909c" stroke-width="1.5"/>
+<line x1="464" y1="290" x2="476" y2="290" stroke="#546e7a" stroke-width="2"/>
+<rect x="992" y="270" width="36" height="40" rx="5" fill="#2e7d32" stroke="#1b5e20"/>
+<circle cx="1010" cy="290" r="9" fill="#cfd8dc" stroke="#78909c" stroke-width="1.5"/>
+<line x1="1004" y1="290" x2="1016" y2="290" stroke="#546e7a" stroke-width="2"/>
+<text x="440" y="295" font-size="13" font-weight="700" fill="#1f2328" text-anchor="end">V (5V)</text>
+<text x="1040" y="295" font-size="13" font-weight="700" fill="#1f2328" text-anchor="start">V (5V)</text>
+<rect x="452" y="330" width="36" height="40" rx="5" fill="#2e7d32" stroke="#1b5e20"/>
+<circle cx="470" cy="350" r="9" fill="#cfd8dc" stroke="#78909c" stroke-width="1.5"/>
+<line x1="464" y1="350" x2="476" y2="350" stroke="#546e7a" stroke-width="2"/>
+<rect x="992" y="330" width="36" height="40" rx="5" fill="#2e7d32" stroke="#1b5e20"/>
+<circle cx="1010" cy="350" r="9" fill="#cfd8dc" stroke="#78909c" stroke-width="1.5"/>
+<line x1="1004" y1="350" x2="1016" y2="350" stroke="#546e7a" stroke-width="2"/>
+<text x="440" y="355" font-size="13" font-weight="700" fill="#1f2328" text-anchor="end">D-</text>
+<text x="1040" y="355" font-size="13" font-weight="700" fill="#1f2328" text-anchor="start">D-</text>
+<rect x="452" y="390" width="36" height="40" rx="5" fill="#2e7d32" stroke="#1b5e20"/>
+<circle cx="470" cy="410" r="9" fill="#cfd8dc" stroke="#78909c" stroke-width="1.5"/>
+<line x1="464" y1="410" x2="476" y2="410" stroke="#546e7a" stroke-width="2"/>
+<rect x="992" y="390" width="36" height="40" rx="5" fill="#2e7d32" stroke="#1b5e20"/>
+<circle cx="1010" cy="410" r="9" fill="#cfd8dc" stroke="#78909c" stroke-width="1.5"/>
+<line x1="1004" y1="410" x2="1016" y2="410" stroke="#546e7a" stroke-width="2"/>
+<text x="440" y="415" font-size="13" font-weight="700" fill="#1f2328" text-anchor="end">D+</text>
+<text x="1040" y="415" font-size="13" font-weight="700" fill="#1f2328" text-anchor="start">D+</text>
+<rect x="452" y="450" width="36" height="40" rx="5" fill="#2e7d32" stroke="#1b5e20"/>
+<circle cx="470" cy="470" r="9" fill="#cfd8dc" stroke="#78909c" stroke-width="1.5"/>
+<line x1="464" y1="470" x2="476" y2="470" stroke="#546e7a" stroke-width="2"/>
+<rect x="992" y="450" width="36" height="40" rx="5" fill="#2e7d32" stroke="#1b5e20"/>
+<circle cx="1010" cy="470" r="9" fill="#cfd8dc" stroke="#78909c" stroke-width="1.5"/>
+<line x1="1004" y1="470" x2="1016" y2="470" stroke="#546e7a" stroke-width="2"/>
+<text x="440" y="475" font-size="13" font-weight="700" fill="#1f2328" text-anchor="end">G (GND)</text>
+<text x="1040" y="475" font-size="13" font-weight="700" fill="#1f2328" text-anchor="start">G (GND)</text>
+<rect x="560" y="620" width="460" height="230" rx="12" fill="#ffffff" stroke="#98a2b3" stroke-width="1.5"/>
+<text x="580" y="732" font-size="16" font-weight="700" fill="#1f2328" text-anchor="start">ISOLATOR 2</text>
+<text x="580" y="752" font-size="12" font-weight="500" fill="#667085" text-anchor="start">side 1 pins (machine side); side 2 wiring is unchanged</text>
+<rect x="611" y="631" width="18" height="18" rx="3" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+<circle cx="620" cy="640" r="3.5" fill="#1f2328"/>
+<text x="620" y="672" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">VDD1</text>
+<text x="620" y="688" font-size="11" font-weight="600" fill="#667085" text-anchor="middle">unchanged (wire 20)</text>
+<rect x="721" y="631" width="18" height="18" rx="3" fill="#ffffff" stroke="#e8590c" stroke-width="3"/>
+<circle cx="730" cy="640" r="3.5" fill="#1f2328"/>
+<text x="730" y="672" font-size="13" font-weight="700" fill="#e8590c" text-anchor="middle">VOA</text>
+<text x="730" y="688" font-size="11" font-weight="600" fill="#e8590c" text-anchor="middle">NEW: solder a pin</text>
+<rect x="831" y="631" width="18" height="18" rx="3" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+<circle cx="840" cy="640" r="3.5" fill="#1f2328"/>
+<text x="840" y="672" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">VIB</text>
+<text x="840" y="688" font-size="11" font-weight="600" fill="#667085" text-anchor="middle">now from the display</text>
+<rect x="941" y="631" width="18" height="18" rx="3" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+<circle cx="950" cy="640" r="3.5" fill="#1f2328"/>
+<text x="950" y="672" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">GND1</text>
+<text x="950" y="688" font-size="11" font-weight="600" fill="#667085" text-anchor="middle">unchanged (wire 9)</text>
+<rect x="890" y="775" width="110" height="60" rx="6" fill="#2b2f36"/>
+<text x="945" y="810" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">ADuM1201</text>
+<text x="580" y="800" font-size="12" font-weight="600" fill="#0f9aa8" text-anchor="start">VIB to VOB: display's bytes into the ESP (GPIO5)</text>
+<text x="580" y="820" font-size="12" font-weight="600" fill="#e8590c" text-anchor="start">VIA to VOA: the ESP's bytes out to the board (GPIO4)</text>
+<g opacity="1.0">
+<polyline points="992,359 940,359 940,570 840,570 840,630" fill="none" stroke="#ffffff" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="992,359 940,359 940,570 840,570 840,630" fill="none" stroke="#8b929c" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="992,359 940,359 940,570 840,570 840,630" fill="none" stroke="#c9ced6" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<circle cx="940" cy="520" r="14" fill="#c9ced6" stroke="#ffffff" stroke-width="2.5"/>
+<circle cx="940" cy="520" r="14" fill="none" stroke="#8b929c" stroke-width="1.5"/>
+<text x="940" y="525" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle">10</text>
+<text x="955" y="545" font-size="12" font-weight="700" fill="#1f2328" text-anchor="start">moved: now from FEMALE D-</text>
+<g opacity="1.0">
+<polyline points="730,630 730,590 540,590 540,359 488,359" fill="none" stroke="#ffffff" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="730,630 730,590 540,590 540,359 488,359" fill="none" stroke="#e8590c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<circle cx="600" cy="590" r="14" fill="#e8590c" stroke="#ffffff" stroke-width="2.5"/>
+<text x="600" y="595" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">21</text>
+<text x="560" y="615" font-size="12" font-weight="700" fill="#e8590c" text-anchor="start">new: VOA to MALE D-</text>
+<rect x="40" y="900" width="1520" height="130" rx="12" fill="#f5f8ff" stroke="#c7d2fe" stroke-width="1.5"/>
+<text x="60" y="930" font-size="16" font-weight="700" fill="#1d4ed8" text-anchor="start">What changes</text>
+<text x="60" y="956" font-size="13" font-weight="500" fill="#1f2328" text-anchor="start">Display bytes now go display, isolator, ESP, isolator, board. The ESP passes every byte on unchanged; it only swaps a key code in when asked.</text>
+<text x="60" y="980" font-size="13" font-weight="500" fill="#1f2328" text-anchor="start">If the ESP is off or rebooting, touches won't reach the board for those seconds (the machine keeps running). To undo: machine OFF, remove wire 21 FIRST, then put wire 2 back.</text>
+<text x="60" y="1004" font-size="13" font-weight="500" fill="#1f2328" text-anchor="start">Board to display (D+) is still only listened to, so the screen keeps showing everything even if the ESP is down.</text>
+</svg>

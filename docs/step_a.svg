@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1430" viewBox="0 0 1600 1430" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<rect width="1600" height="1430" fill="#ffffff"/>
+<text x="40" y="52" font-size="28" font-weight="700" fill="#1f2328" text-anchor="start">Step A: pass-through and four meter readings</text>
+<text x="40" y="82" font-size="16" font-weight="500" fill="#667085" text-anchor="start">Only wires 1 to 4. No isolators, no ESP32. This proves the pass-through works and tells us the signal voltage.</text>
+<rect x="40" y="108" width="288" height="74" rx="12" fill="#f6f7f9" stroke="#d0d5dd" stroke-width="1.5"/>
+<circle cx="70" cy="145" r="14" fill="#3b6fd8" stroke="#ffffff" stroke-width="2.5"/>
+<text x="70" y="150" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="96" y="140" font-size="16" font-weight="700" fill="#1f2328" text-anchor="start">Machine OFF</text>
+<text x="96" y="162" font-size="12" font-weight="500" fill="#667085" text-anchor="start">switch off at the machine</text>
+<rect x="344" y="108" width="288" height="74" rx="12" fill="#f6f7f9" stroke="#d0d5dd" stroke-width="1.5"/>
+<circle cx="374" cy="145" r="14" fill="#3b6fd8" stroke="#ffffff" stroke-width="2.5"/>
+<text x="374" y="150" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="400" y="140" font-size="16" font-weight="700" fill="#1f2328" text-anchor="start">Wire 1 to 4</text>
+<text x="400" y="162" font-size="12" font-weight="500" fill="#667085" text-anchor="start">V-V, D- to D-, D+ to D+, G-G</text>
+<rect x="648" y="108" width="288" height="74" rx="12" fill="#f6f7f9" stroke="#d0d5dd" stroke-width="1.5"/>
+<circle cx="678" cy="145" r="14" fill="#3b6fd8" stroke="#ffffff" stroke-width="2.5"/>
+<text x="678" y="150" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="704" y="140" font-size="16" font-weight="700" fill="#1f2328" text-anchor="start">Plug in</text>
+<text x="704" y="162" font-size="12" font-weight="500" fill="#667085" text-anchor="start">male to extension, display to female</text>
+<rect x="952" y="108" width="288" height="74" rx="12" fill="#f6f7f9" stroke="#d0d5dd" stroke-width="1.5"/>
+<circle cx="982" cy="145" r="14" fill="#3b6fd8" stroke="#ffffff" stroke-width="2.5"/>
+<text x="982" y="150" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="1008" y="140" font-size="16" font-weight="700" fill="#1f2328" text-anchor="start">Machine ON</text>
+<text x="1008" y="162" font-size="12" font-weight="500" fill="#667085" text-anchor="start">display must look and work normally</text>
+<rect x="1256" y="108" width="288" height="74" rx="12" fill="#f6f7f9" stroke="#d0d5dd" stroke-width="1.5"/>
+<circle cx="1286" cy="145" r="14" fill="#3b6fd8" stroke="#ffffff" stroke-width="2.5"/>
+<text x="1286" y="150" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<text x="1312" y="140" font-size="16" font-weight="700" fill="#1f2328" text-anchor="start">Measure</text>
+<text x="1312" y="162" font-size="12" font-weight="500" fill="#667085" text-anchor="start">the four readings below</text>
+<text x="40" y="210" font-size="14" font-weight="600" fill="#b42318" text-anchor="start">If the display does anything odd at step 4, switch off and tell me before measuring.</text>
+<rect x="36" y="330" width="150" height="110" rx="12" fill="#f6f7f9" stroke="#d0d5dd" stroke-width="1.5"/>
+<text x="111" y="370" font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle">Machine</text>
+<text x="111" y="390" font-size="13" font-weight="500" fill="#667085" text-anchor="middle">side socket</text>
+<text x="111" y="408" font-size="13" font-weight="500" fill="#667085" text-anchor="middle">via extension</text>
+<line x1="186" y1="385" x2="252" y2="385" stroke="#98a2b3" stroke-width="9" stroke-linecap="round"/>
+<rect x="262" y="240" width="230" height="280" rx="12" fill="#ffffff" stroke="#d0d5dd" stroke-width="1.5"/>
+<rect x="250" y="355" width="40" height="60" rx="4" fill="#cfd4dc" stroke="#98a2b3"/>
+<text x="380" y="266" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle">USB-A MALE breakout</text>
+<rect x="988" y="240" width="230" height="280" rx="12" fill="#ffffff" stroke="#d0d5dd" stroke-width="1.5"/>
+<rect x="1196" y="355" width="40" height="60" rx="4" fill="#ffffff" stroke="#98a2b3" stroke-width="2"/>
+<text x="1100" y="266" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle">USB-A FEMALE breakout</text>
+<line x1="1236" y1="385" x2="1306" y2="385" stroke="#98a2b3" stroke-width="9" stroke-linecap="round"/>
+<rect x="1306" y="330" width="160" height="110" rx="12" fill="#f6f7f9" stroke="#d0d5dd" stroke-width="1.5"/>
+<text x="1386" y="378" font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle">Display</text>
+<text x="1386" y="398" font-size="13" font-weight="500" fill="#667085" text-anchor="middle">cable</text>
+<polyline points="488,300 992,300" fill="none" stroke="#ffffff" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="488,300 992,300" fill="none" stroke="#e5484d" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="740" cy="300" r="14" fill="#e5484d" stroke="#ffffff" stroke-width="2.5"/>
+<text x="740" y="305" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<polyline points="488,360 992,360" fill="none" stroke="#ffffff" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="488,360 992,360" fill="none" stroke="#8b929c" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="488,360 992,360" fill="none" stroke="#c9ced6" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="740" cy="360" r="14" fill="#c9ced6" stroke="#ffffff" stroke-width="2.5"/>
+<circle cx="740" cy="360" r="14" fill="none" stroke="#8b929c" stroke-width="1.5"/>
+<text x="740" y="365" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle">2</text>
+<polyline points="488,420 992,420" fill="none" stroke="#ffffff" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="488,420 992,420" fill="none" stroke="#2f9e66" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="740" cy="420" r="14" fill="#2f9e66" stroke="#ffffff" stroke-width="2.5"/>
+<text x="740" y="425" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<polyline points="488,480 992,480" fill="none" stroke="#ffffff" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="488,480 992,480" fill="none" stroke="#24292f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="740" cy="480" r="14" fill="#24292f" stroke="#ffffff" stroke-width="2.5"/>
+<text x="740" y="485" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<rect x="452" y="280" width="36" height="40" rx="5" fill="#2e7d32" stroke="#1b5e20"/>
+<circle cx="470" cy="300" r="9" fill="#cfd8dc" stroke="#78909c" stroke-width="1.5"/>
+<line x1="464" y1="300" x2="476" y2="300" stroke="#546e7a" stroke-width="2"/>
+<rect x="992" y="280" width="36" height="40" rx="5" fill="#2e7d32" stroke="#1b5e20"/>
+<circle cx="1010" cy="300" r="9" fill="#cfd8dc" stroke="#78909c" stroke-width="1.5"/>
+<line x1="1004" y1="300" x2="1016" y2="300" stroke="#546e7a" stroke-width="2"/>
+<text x="440" y="305" font-size="13" font-weight="700" fill="#1f2328" text-anchor="end">V (5V)</text>
+<text x="1040" y="305" font-size="13" font-weight="700" fill="#1f2328" text-anchor="start">V (5V)</text>
+<rect x="452" y="340" width="36" height="40" rx="5" fill="#2e7d32" stroke="#1b5e20"/>
+<circle cx="470" cy="360" r="9" fill="#cfd8dc" stroke="#78909c" stroke-width="1.5"/>
+<line x1="464" y1="360" x2="476" y2="360" stroke="#546e7a" stroke-width="2"/>
+<rect x="992" y="340" width="36" height="40" rx="5" fill="#2e7d32" stroke="#1b5e20"/>
+<circle cx="1010" cy="360" r="9" fill="#cfd8dc" stroke="#78909c" stroke-width="1.5"/>
+<line x1="1004" y1="360" x2="1016" y2="360" stroke="#546e7a" stroke-width="2"/>
+<text x="440" y="365" font-size="13" font-weight="700" fill="#1f2328" text-anchor="end">D-</text>
+<text x="1040" y="365" font-size="13" font-weight="700" fill="#1f2328" text-anchor="start">D-</text>
+<rect x="452" y="400" width="36" height="40" rx="5" fill="#2e7d32" stroke="#1b5e20"/>
+<circle cx="470" cy="420" r="9" fill="#cfd8dc" stroke="#78909c" stroke-width="1.5"/>
+<line x1="464" y1="420" x2="476" y2="420" stroke="#546e7a" stroke-width="2"/>
+<rect x="992" y="400" width="36" height="40" rx="5" fill="#2e7d32" stroke="#1b5e20"/>
+<circle cx="1010" cy="420" r="9" fill="#cfd8dc" stroke="#78909c" stroke-width="1.5"/>
+<line x1="1004" y1="420" x2="1016" y2="420" stroke="#546e7a" stroke-width="2"/>
+<text x="440" y="425" font-size="13" font-weight="700" fill="#1f2328" text-anchor="end">D+</text>
+<text x="1040" y="425" font-size="13" font-weight="700" fill="#1f2328" text-anchor="start">D+</text>
+<rect x="452" y="460" width="36" height="40" rx="5" fill="#2e7d32" stroke="#1b5e20"/>
+<circle cx="470" cy="480" r="9" fill="#cfd8dc" stroke="#78909c" stroke-width="1.5"/>
+<line x1="464" y1="480" x2="476" y2="480" stroke="#546e7a" stroke-width="2"/>
+<rect x="992" y="460" width="36" height="40" rx="5" fill="#2e7d32" stroke="#1b5e20"/>
+<circle cx="1010" cy="480" r="9" fill="#cfd8dc" stroke="#78909c" stroke-width="1.5"/>
+<line x1="1004" y1="480" x2="1016" y2="480" stroke="#546e7a" stroke-width="2"/>
+<text x="440" y="485" font-size="13" font-weight="700" fill="#1f2328" text-anchor="end">G (GND)</text>
+<text x="1040" y="485" font-size="13" font-weight="700" fill="#1f2328" text-anchor="start">G (GND)</text>
+<rect x="420" y="560" width="210" height="300" rx="18" fill="#f2b705" stroke="#c99700" stroke-width="1.5"/>
+<rect x="440" y="580" width="170" height="70" rx="6" fill="#d9e6d0" stroke="#7a8a6c"/>
+<text x="525" y="628" font-size="30" font-weight="700" fill="#2b3a22" text-anchor="middle">5.02 V</text>
+<circle cx="525" cy="730" r="50" fill="#2b2f36"/>
+<text x="525" y="725" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">V DC</text>
+<text x="525" y="746" font-size="11" font-weight="500" fill="#c0c6cf" text-anchor="middle">DC volts</text>
+<circle cx="485" cy="825" r="12" fill="#24292f"/>
+<circle cx="565" cy="825" r="12" fill="#e5484d"/>
+<text x="485" y="803" font-size="11" font-weight="700" fill="#1f2328" text-anchor="middle">COM</text>
+<text x="565" y="803" font-size="11" font-weight="700" fill="#1f2328" text-anchor="middle">V</text>
+<text x="525" y="546" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">Klein MM420</text>
+<path d="M 485 825 C 485 985, 1046 887, 1046 557" fill="none" stroke="#24292f" stroke-width="5" stroke-linecap="round"/>
+<line x1="1046" y1="557" x2="1020.5" y2="494" stroke="#24292f" stroke-width="11" stroke-linecap="round"/>
+<line x1="1020.5" y1="494" x2="1016" y2="482" stroke="#9aa0a6" stroke-width="3" stroke-linecap="round"/>
+<path d="M 565 825 C 565 985, 936 829, 936 499" fill="none" stroke="#e5484d" stroke-width="5" stroke-linecap="round"/>
+<line x1="936" y1="499" x2="995.5" y2="436" stroke="#e5484d" stroke-width="11" stroke-linecap="round"/>
+<line x1="995.5" y1="436" x2="1006" y2="424" stroke="#9aa0a6" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1010" cy="300" r="22" fill="none" stroke="#3b6fd8" stroke-width="3" stroke-dasharray="4 3"/>
+<circle cx="958" cy="276" r="13" fill="#3b6fd8" stroke="#ffffff" stroke-width="2.5"/>
+<text x="958" y="281" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">A</text>
+<circle cx="1010" cy="420" r="22" fill="none" stroke="#3b6fd8" stroke-width="3" stroke-dasharray="4 3"/>
+<circle cx="958" cy="396" r="13" fill="#3b6fd8" stroke="#ffffff" stroke-width="2.5"/>
+<text x="958" y="401" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">B</text>
+<circle cx="1010" cy="360" r="22" fill="none" stroke="#3b6fd8" stroke-width="3" stroke-dasharray="4 3"/>
+<circle cx="958" cy="336" r="13" fill="#3b6fd8" stroke="#ffffff" stroke-width="2.5"/>
+<text x="958" y="341" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">C</text>
+<text x="1050" y="550" font-size="13" font-weight="700" fill="#1f2328" text-anchor="start">black probe stays on G</text>
+<text x="1080" y="690" font-size="13" font-weight="700" fill="#b42318" text-anchor="end">red probe touches A, then B, then C</text>
+<text x="1080" y="708" font-size="12" font-weight="500" fill="#667085" text-anchor="end">(the screw heads on the FEMALE board)</text>
+<text x="40" y="930" font-size="20" font-weight="700" fill="#1f2328" text-anchor="start">Send me these four numbers</text>
+<rect x="40" y="960" width="1520" height="54" rx="10" fill="#f6f7f9" stroke="#d0d5dd" stroke-width="1.5"/>
+<circle cx="70" cy="987" r="14" fill="#3b6fd8" stroke="#ffffff" stroke-width="2.5"/>
+<text x="70" y="992" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">A</text>
+<text x="100" y="993" font-size="15" font-weight="700" fill="#1f2328" text-anchor="start">Red on V</text>
+<text x="300" y="993" font-size="14" font-weight="600" fill="#667085" text-anchor="start">DC volts</text>
+<text x="450" y="993" font-size="15" font-weight="700" fill="#1d4ed8" text-anchor="start">about 5 V</text>
+<text x="680" y="993" font-size="13" font-weight="500" fill="#667085" text-anchor="start">The display's power. Under 4.5 V or over 5.5 V: stop.</text>
+<rect x="40" y="1024" width="1520" height="54" rx="10" fill="#f6f7f9" stroke="#d0d5dd" stroke-width="1.5"/>
+<circle cx="70" cy="1051" r="14" fill="#3b6fd8" stroke="#ffffff" stroke-width="2.5"/>
+<text x="70" y="1056" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">B</text>
+<text x="100" y="1057" font-size="15" font-weight="700" fill="#1f2328" text-anchor="start">Red on D+</text>
+<text x="300" y="1057" font-size="14" font-weight="600" fill="#667085" text-anchor="start">DC volts</text>
+<text x="450" y="1057" font-size="15" font-weight="700" fill="#1d4ed8" text-anchor="start">about 3.3 V or about 5 V</text>
+<text x="680" y="1057" font-size="13" font-weight="500" fill="#667085" text-anchor="start">Idle serial sits high, so it reads near the logic level and may wobble a little.</text>
+<rect x="40" y="1088" width="1520" height="54" rx="10" fill="#f6f7f9" stroke="#d0d5dd" stroke-width="1.5"/>
+<circle cx="70" cy="1115" r="14" fill="#3b6fd8" stroke="#ffffff" stroke-width="2.5"/>
+<text x="70" y="1120" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">C</text>
+<text x="100" y="1121" font-size="15" font-weight="700" fill="#1f2328" text-anchor="start">Red on D-</text>
+<text x="300" y="1121" font-size="14" font-weight="600" fill="#667085" text-anchor="start">DC volts</text>
+<text x="450" y="1121" font-size="15" font-weight="700" fill="#1d4ed8" text-anchor="start">about 3.3 V or about 5 V</text>
+<text x="680" y="1121" font-size="13" font-weight="500" fill="#667085" text-anchor="start">Same as B. The two lines can differ, since board and display each drive one.</text>
+<rect x="40" y="1152" width="1520" height="54" rx="10" fill="#f6f7f9" stroke="#d0d5dd" stroke-width="1.5"/>
+<circle cx="70" cy="1179" r="14" fill="#3b6fd8" stroke="#ffffff" stroke-width="2.5"/>
+<text x="70" y="1184" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">D</text>
+<text x="100" y="1185" font-size="15" font-weight="700" fill="#1f2328" text-anchor="start">G to machine metal</text>
+<text x="300" y="1185" font-size="14" font-weight="600" fill="#667085" text-anchor="start">AC volts (V~)</text>
+<text x="450" y="1185" font-size="15" font-weight="700" fill="#1d4ed8" text-anchor="start">about 0 V</text>
+<text x="680" y="1185" font-size="13" font-weight="500" fill="#667085" text-anchor="start">Black on G, red on bare metal on the machine body. Anything over 1 V: stop.</text>
+<text x="40" y="1250" font-size="18" font-weight="700" fill="#1f2328" text-anchor="start">What the D+ and D- readings decide</text>
+<rect x="40" y="1268" width="500" height="86" rx="12" fill="#ecfdf3" stroke="#12b76a" stroke-width="1.5"/>
+<text x="60" y="1302" font-size="17" font-weight="700" fill="#05603a" text-anchor="start">about 5 V</text>
+<text x="60" y="1330" font-size="14" font-weight="500" fill="#05603a" text-anchor="start">That isolator is wired exactly as drawn.</text>
+<rect x="560" y="1268" width="500" height="86" rx="12" fill="#fffbeb" stroke="#f5c26b" stroke-width="1.5"/>
+<text x="580" y="1302" font-size="17" font-weight="700" fill="#92400e" text-anchor="start">about 3.3 V</text>
+<text x="580" y="1330" font-size="14" font-weight="500" fill="#92400e" text-anchor="start">That isolator gets an AMS1117 regulator for VDD1.</text>
+<rect x="1080" y="1268" width="500" height="86" rx="12" fill="#fef3f2" stroke="#f97066" stroke-width="1.5"/>
+<text x="1100" y="1302" font-size="17" font-weight="700" fill="#b42318" text-anchor="start">0 V, negative, or over 5.5 V</text>
+<text x="1100" y="1330" font-size="14" font-weight="500" fill="#b42318" text-anchor="start">Stop and tell me. Don't connect the isolators.</text>
+<text x="40" y="1400" font-size="14" font-weight="600" fill="#667085" text-anchor="start">Also send a photo of one isolator board, both sides, so I can check its pin labels against the wiring diagram.</text>
+</svg>

@@ -1,0 +1,17 @@
+[Unit]
+Description=Record the espresso display tap (dwin_tap) to captures/
+After=network-online.target
+
+# Install: copy to ~/.config/systemd/user/, fix the path in ExecStart if the
+# repo lives elsewhere, put ROCKET_HOST=<device IP> in
+# ~/.config/rocket-bridge.env, then: systemctl --user enable --now rocket-tap-recorder
+# (mDNS often doesn't cross Wi-Fi/IoT segments, so use the device's IP.)
+
+[Service]
+EnvironmentFile=%h/.config/rocket-bridge.env
+ExecStart=/usr/bin/python3 -I %h/rocket-bridge/tools/record.py --host ${ROCKET_HOST}
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,712 @@
+# rocket-bridge: ESP32 bridge for the Rocket R58 Cinquantotto (README.md).
+#
+# The control board talks to its removable touch display (a DWIN
+# DMT48320C035_06WT) over the side "USB" socket. It isn't USB: VBUS/GND power
+# the display and the data pins carry DGUS serial at 115200 8N1.
+#
+# D+ (board -> display) is only tapped: isolator 1 VIB -> VOB -> GPIO6.
+# D- (display -> board) runs through the ESP: isolator 2 VIB -> VOB -> GPIO5
+# in, GPIO4 -> isolator 2 VIA -> VOA out to the board. Every byte is passed on;
+# a key code is swapped into a poll reply only when a control asks for it.
+# If the ESP is down, touches stop reaching the board until it's back; the
+# machine keeps running. Wiring: docs/wiring.png. Power the ESP32 from its own
+# USB charger, never from the machine. Raw bytes stream to TCP 6638 for
+# tools/record.py.
+
+substitutions:
+  name: "rocket-bridge"
+
+esphome:
+  name: "${name}"
+  friendly_name: "Rocket Espresso"
+
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+
+# Bluetooth proxy: Home Assistant reaches the scale on the drip tray through this board,
+# which sits a hand's width away, instead of through a proxy in another room (a far proxy
+# dropped the scale's readings for 1.6 to 2.4 s in the middle of shots). The scale stays
+# in Home Assistant's own integration. The display relay does not depend on the main loop
+# (wire mode, link task), so Bluetooth work cannot delay it.
+esp32_ble_tracker:
+  scan_parameters:
+    active: false
+
+bluetooth_proxy:
+  active: true
+
+external_components:
+  - source:
+      type: local
+      path: components
+
+logger:
+  level: DEBUG
+  # The board's "COM" USB-C port is a CH343 bridge on UART0, not the native USB.
+  hardware_uart: UART0
+
+api:
+  reboot_timeout: 0s
+  encryption:
+    key: !secret api_encryption_key
+  actions:
+    # Presses a display button by answering the board's next key poll from
+    # `page` with `key` (see README "Known VPs"). count = replies in a row.
+    - action: press_key
+      variables:
+        key: int
+        page: int
+        count: int
+      then:
+        - lambda: |-
+            if (key < 0 || key > 0xFFFF || page < 0 || page > 0xFFFF || count < 1 || count > 5) {
+              ESP_LOGW("press_key", "rejected key=%ld page=%ld count=%ld", (long) key, (long) page, (long) count);
+              return;
+            }
+            id(tap).press_key(key, page, count);
+    # Same, but the reply also reports page `claim` (for buttons on menu
+    # pages the display opens by itself: eco on 4, standby on 23). Only from
+    # a real `page` the caller expects, like any press.
+    - action: press_key_as
+      variables:
+        key: int
+        page: int
+        claim: int
+      then:
+        - lambda: |-
+            if (key < 0 || key > 0xFFFF || page < 0 || page > 0xFFFF || claim < 0 || claim >= 0xFFFF) {
+              ESP_LOGW("press_key_as", "rejected key=%ld page=%ld claim=%ld", (long) key, (long) page, (long) claim);
+              return;
+            }
+            id(tap).press_key(key, page, 1, claim);
+    # Test only: holds every reply to the board back by `us` microseconds, to
+    # find how late a reply the board still accepts. Turns itself off after a
+    # minute; 0 turns it off at once.
+    - action: relay_test_delay
+      variables:
+        us: int
+      then:
+        - lambda: |-
+            if (us < 0 || us > 200000) {
+              ESP_LOGW("relay_test_delay", "rejected us=%ld", (long) us);
+              return;
+            }
+            id(tap).set_test_delay_us(us);
+    # Test only: drops every reply to the board for `ms` milliseconds (10 s at
+    # most), to see what the board does when it hears nothing and whether it
+    # takes up again. If it doesn't, the machine needs a power cycle.
+    - action: relay_test_mute
+      variables:
+        ms: int
+      then:
+        - lambda: |-
+            if (ms < 0 || ms > 10000) {
+              ESP_LOGW("relay_test_mute", "rejected ms=%ld", (long) ms);
+              return;
+            }
+            id(tap).set_test_mute_ms(ms);
+    # Writes every measured exchange to the capture ("#x" rows) for `seconds`.
+    - action: timing_raw
+      variables:
+        seconds: int
+      then:
+        - lambda: |-
+            id(tap).set_timing_raw(seconds < 0 ? 0 : seconds);
+    # Wire mode on or off while running (see `wire` under the relay line).
+    - action: relay_wire
+      variables:
+        enable: bool
+      then:
+        - lambda: |-
+            id(tap).set_wire(enable);
+    # A display plugged in with the machine on: stop answering the board for
+    # 2 s so that it sets the display up as at power-on (on, the default), or
+    # only keep answering in the display's place (off).
+    - action: display_reinit
+      variables:
+        enable: bool
+      then:
+        - lambda: |-
+            id(tap).set_display_reinit(enable);
+    # Test: the stand-in answers although the display is connected.
+    - action: standin_force
+      variables:
+        enable: bool
+      then:
+        - lambda: |-
+            id(tap).set_force_standin(enable);
+    # Whether the stand-in answers the key poll and the status write from the
+    # receive interrupt, 15 us after the request like the display (on, the
+    # default), or from the link task a few hundred us later (off, to compare).
+    - action: standin_fast
+      variables:
+        enable: bool
+      then:
+        - lambda: |-
+            id(tap).set_standin_fast(enable);
+    # The stand-in answers only between min_us and max_us after the end of
+    # the request (0 / 400 normally; other values to map what the board
+    # accepts).
+    - action: standin_window
+      variables:
+        min_us: int
+        max_us: int
+      then:
+        - lambda: |-
+            if (min_us < 0 || max_us < min_us || max_us > 30000) {
+              ESP_LOGW("standin_window", "rejected min_us=%ld max_us=%ld", (long) min_us, (long) max_us);
+              return;
+            }
+            id(tap).set_standin_window(min_us, max_us);
+    # Whether a board that repeats a frame while wired gets the UART relay
+    # for 30 s (on) or the wire stays (off, the default: the relay's late
+    # replies are what the board cannot take). For tests.
+    - action: relay_wire_fallback
+      variables:
+        enable: bool
+      then:
+        - lambda: |-
+            id(tap).set_wire_fallback(enable);
+    # For when the board has stopped hearing ("Machine stuck" on): tries to
+    # bring the line to the board back from this side. step 1 = reinstall the
+    # D- UART driver and pins, step 2 = hold TX low for `ms` (a break, 200 ms
+    # at most, 0 = 20 ms). Each try is a "#revive" row in the capture; a
+    # "#board unstuck" row after it means it worked. Refused while the board
+    # is not stuck unless force is true.
+    - action: relay_revive
+      variables:
+        step: int
+        ms: int
+        force: bool
+      then:
+        - lambda: |-
+            if (step < 1 || step > 2 || ms < 0) {
+              ESP_LOGW("relay_revive", "rejected step=%ld ms=%ld", (long) step, (long) ms);
+              return;
+            }
+            id(tap).revive(step == 1 ? dwin_tap::DwinTap::Revive::REINIT : dwin_tap::DwinTap::Revive::BREAK, ms, force);
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap: {}
+
+captive_portal:
+
+uart:
+  - id: uart_d_plus
+    rx_pin: GPIO6
+    baud_rate: 115200
+    rx_buffer_size: 4096
+    # Every byte is handed over as it arrives, so the bridge can answer a
+    # request as fast as the display does (see docs/reliability.md).
+    rx_full_threshold: 1
+    rx_timeout: 1
+  # D- runs through the ESP: display -> isolator 2 channel B -> GPIO5, and
+  # GPIO4 -> isolator 2 channel A -> board. Every byte is passed on.
+  - id: uart_d_minus
+    rx_pin: GPIO5
+    tx_pin: GPIO4
+    baud_rate: 115200
+    rx_buffer_size: 4096
+
+dwin_tap:
+  id: tap
+  # Measures when each reply reaches the board (see docs/reliability.md).
+  edge_timing: true
+  port: 6638
+  header: [0x5A, 0xA5]
+  dropped_bytes:
+    name: "Tap dropped bytes"
+    entity_category: diagnostic
+  lines:
+    - label: d_plus
+      uart_id: uart_d_plus
+      bytes:
+        name: "Board line bytes"
+        entity_category: diagnostic
+      good_frames:
+        name: "Board line good frames"
+        entity_category: diagnostic
+      bad_frames:
+        name: "Board line bad frames"
+        entity_category: diagnostic
+    - label: d_minus
+      uart_id: uart_d_minus
+      # wire: the display's replies reach the board as the display sent them
+      # (routed pin to pin inside the chip); the UART only takes over to
+      # press a key, to stand in for a missing display, or for a test.
+      relay:
+        wire: true
+      bytes:
+        name: "Display line bytes"
+        entity_category: diagnostic
+      good_frames:
+        name: "Display line good frames"
+        entity_category: diagnostic
+      bad_frames:
+        name: "Display line bad frames"
+        entity_category: diagnostic
+
+# Isolator 1's spare channel A input (VIA) is tied here so it never floats.
+# Its output (VOA) is not connected on the machine side. Starts low.
+output:
+  - platform: gpio
+    pin: GPIO7
+    id: iso1_via_tie
+
+# Home Assistant's time, for setting the machine clock (which drifts, and
+# doesn't follow daylight saving).
+time:
+  - platform: homeassistant
+    id: ha_time
+    on_time:
+      # Once a minute: if auto sync is on, the machine is on its home screen
+      # and the clock is 2+ minutes off, set it. At most one try per 30 min,
+      # so a failing sync can't keep opening the clock screen.
+      - seconds: 5
+        then:
+          - lambda: |-
+              static uint32_t last_try = 0;
+              if (!id(clock_auto).state || id(tap).job_busy() || id(tap).page() != 2) return;
+              if (last_try && millis() - last_try < 30 * 60 * 1000) return;
+              auto t = id(ha_time).now();
+              if (!t.is_valid()) return;
+              int32_t off = id(tap).clock_offset_min(t.year % 100, t.month, t.day_of_month, t.hour, t.minute);
+              if (off == INT32_MIN || (off > -2 && off < 2)) return;
+              last_try = millis();
+              ESP_LOGI("clock", "Machine clock is %ld min off, syncing", (long) off);
+              id(tap).set_clock(t.year % 100, t.month, t.day_of_month, t.hour, t.minute);
+
+# ---------------------------------------------------------------- Home Assistant
+# Everything below reads the board's own messages (docs/protocol.md) or
+# presses buttons through id(tap). Temperatures are only live while the
+# machine is on: in standby the board stops updating them.
+
+# Settings the board only reports when a settings page opens. Kept across
+# ESP restarts: with D- inline, the screen can't change them while the ESP is
+# down, so the last value seen stays right. -1 = never seen.
+globals:
+  - id: brew_saved
+    type: float
+    restore_value: true
+    initial_value: "NAN"
+  - id: boiler_saved
+    type: int
+    restore_value: true
+    initial_value: "-1"
+  - id: eco_saved
+    type: int
+    restore_value: true
+    initial_value: "-1"
+  - id: steam_saved
+    type: float
+    restore_value: true
+    initial_value: "NAN"
+  - id: cal_saved
+    type: int
+    restore_value: true
+    initial_value: "-1"
+  # Calendar day selector: the day shown (0 = Monday) and one being loaded.
+  - id: cal_shown
+    type: int
+    restore_value: true
+    initial_value: "0"
+  - id: cal_pending
+    type: int
+    initial_value: "-1"
+
+interval:
+  # A day load in flight: show the day once its schedule arrives; give up
+  # (keeping the current day) if the load ended without it.
+  - interval: 1s
+    then:
+      - lambda: |-
+          if (id(cal_pending) < 0) return;
+          int h, m;
+          if (id(tap).cal_time(id(cal_pending) + 1, 0, h, m)) {
+            id(cal_shown) = id(cal_pending);
+            id(cal_pending) = -1;
+          } else if (!id(tap).job_busy()) {
+            ESP_LOGW("calendar", "Day %d didn't load", id(cal_pending) + 1);
+            id(cal_pending) = -1;
+          }
+  - interval: 5s
+    then:
+      - lambda: |-
+          float brew = id(tap).setpoint_c(0x1103);
+          if (!std::isnan(brew) && fabsf(id(brew_saved) - brew) > 0.05f) id(brew_saved) = brew;
+          if (!std::isnan(brew) && std::isnan(id(brew_saved))) id(brew_saved) = brew;
+          float steam = id(tap).steam_setpoint_c();
+          if (!std::isnan(steam) && (std::isnan(id(steam_saved)) || fabsf(id(steam_saved) - steam) > 0.05f)) id(steam_saved) = steam;
+          int boiler = id(tap).steam_boiler_on();
+          if (boiler >= 0 && id(boiler_saved) != boiler) id(boiler_saved) = boiler;
+          if (id(tap).vp_known(0x1101) && id(eco_saved) != (id(tap).vp_value(0x1101) != 0)) id(eco_saved) = id(tap).vp_value(0x1101) != 0;
+          int cal = id(tap).calendar_on();
+          if (cal >= 0 && id(cal_saved) != cal) id(cal_saved) = cal;
+
+sensor:
+  - platform: wifi_signal
+    name: "Wi-Fi signal"
+    update_interval: 60s
+    entity_category: diagnostic
+  - platform: uptime
+    name: "Uptime"
+    entity_category: diagnostic
+  - platform: template
+    name: "Coffee boiler temperature"
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    # One decimal: a Fahrenheit display gives whole degF, i.e. fractional degC.
+    accuracy_decimals: 1
+    update_interval: 2s
+    filters:
+      # Publish on a change (including to unknown) or once a minute.
+      - or:
+          - delta: 0.5
+          - throttle: 60s
+    lambda: |-
+      int p = id(tap).page();
+      if (p < 0 || p == 1 || id(tap).vp_age(0x1011) > 5000) return NAN;
+      return id(tap).reading_c(0x1011);
+  - platform: template
+    name: "Steam boiler temperature"
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    # One decimal: a Fahrenheit display gives whole degF, i.e. fractional degC.
+    accuracy_decimals: 1
+    update_interval: 2s
+    filters:
+      # Publish on a change (including to unknown) or once a minute.
+      - or:
+          - delta: 0.5
+          - throttle: 60s
+    lambda: |-
+      int p = id(tap).page();
+      if (p < 0 || p == 1 || id(tap).vp_age(0x1012) > 5000) return NAN;
+      return id(tap).reading_c(0x1012);
+  - platform: template
+    name: "Shot time"
+    unit_of_measurement: "s"
+    device_class: duration
+    accuracy_decimals: 0
+    # Polled fast so every tick is sent, and before "Brewing" turns off.
+    update_interval: 250ms
+    filters:
+      - delta: 0.5
+    lambda: |-
+      if (!id(tap).vp_known(0x101E)) return NAN;
+      return id(tap).vp_value(0x101E) - 1000.0f;
+  - platform: template
+    name: "Display page"
+    entity_category: diagnostic
+    accuracy_decimals: 0
+    update_interval: 2s
+    filters:
+      - delta: 0.5
+    lambda: |-
+      int p = id(tap).page();
+      return p < 0 ? NAN : (float) p;
+
+binary_sensor:
+  - platform: template
+    name: "Coffee heater"
+    device_class: heat
+    # Off while the machine is silent (unplugged or switched off): ESPHome
+    # can't set a binary sensor back to unknown. See "Machine connected".
+    lambda: |-
+      if (id(tap).page() < 0 || !id(tap).vp_known(0x1016)) return false;
+      return id(tap).vp_value(0x1016) != 0;
+  - platform: template
+    name: "Water tank empty"
+    device_class: problem
+    lambda: |-
+      if (id(tap).page() < 0 || !id(tap).vp_known(0x1018)) return false;
+      return id(tap).vp_value(0x1018) != 2;
+  - platform: template
+    name: "Brewing"
+    device_class: running
+    # The pump, not the shot page: the board keeps that page up for about 5 s
+    # after the pump stops. Turns off about 1.6 s after the timer's last tick.
+    lambda: return id(tap).pump_running();
+  - platform: template
+    name: "Display connected"
+    device_class: connectivity
+    entity_category: diagnostic
+    lambda: return id(tap).page() >= 0 && !id(tap).standin_active();
+  # Plugged in while the machine ran: the board only sets the display up
+  # when it starts, so switch the machine off and on.
+  - platform: template
+    name: "Display needs restart"
+    device_class: problem
+    entity_category: diagnostic
+    lambda: return id(tap).display_blank();
+    filters:
+      - delayed_on: 5s
+  - platform: template
+    name: "Machine connected"
+    device_class: connectivity
+    entity_category: diagnostic
+    lambda: return id(tap).page() >= 0;
+  # The board keeps repeating one frame, as it does when it gets no reply,
+  # although replies are going out: it has stopped hearing the display. Seen
+  # once (2026-12-02, in standby); the screen and the bridge can't reach it
+  # then, and it took switching the machine off and on at the mains.
+  - platform: template
+    name: "Machine stuck"
+    device_class: problem
+    entity_category: diagnostic
+    lambda: return id(tap).board_stuck();
+    filters:
+      - delayed_on: 3s
+
+text_sensor:
+  - platform: template
+    name: "Machine clock"
+    icon: mdi:clock-outline
+    update_interval: 10s
+    lambda: |-
+      int y, mo, d, h, mi;
+      if (!id(tap).machine_clock(y, mo, d, h, mi)) return {"unknown"};
+      char buf[24];
+      snprintf(buf, sizeof(buf), "20%02d-%02d-%02d %02d:%02d", y, mo, d, h, mi);
+      return {buf};
+  - platform: template
+    name: "Last action"
+    entity_category: diagnostic
+    update_interval: 1s
+    lambda: return id(tap).job_result();
+
+number:
+  - platform: template
+    name: "Brew temperature"
+    icon: mdi:coffee
+    device_class: temperature
+    unit_of_measurement: "°C"
+    min_value: 85
+    max_value: 100
+    # Whole degrees on a Celsius display, 1 degF (~0.56 degC) on Fahrenheit.
+    step: 0.1
+    mode: box
+    update_interval: 2s
+    lambda: |-
+      float v = id(tap).setpoint_c(0x1103);
+      return std::isnan(v) ? id(brew_saved) : v;
+    set_action:
+      - lambda: id(tap).set_brew(x, id(brew_saved));
+  - platform: template
+    name: "Steam temperature"
+    icon: mdi:kettle-steam
+    device_class: temperature
+    unit_of_measurement: "°C"
+    min_value: 115
+    max_value: 130
+    step: 0.1
+    mode: box
+    update_interval: 2s
+    lambda: |-
+      float v = id(tap).steam_setpoint_c();
+      return std::isnan(v) ? id(steam_saved) : v;
+    set_action:
+      - lambda: id(tap).set_steam(x);
+
+# Calendar: pick a day, then its two on/off times and switches. Values show
+# once the board has shown that day (Read calendar loads all seven).
+select:
+  - platform: template
+    name: "Calendar day"
+    id: cal_day
+    icon: mdi:calendar-week
+    entity_category: config
+    options: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+    # Shows the day whose schedule is loaded. Picking a day the board hasn't
+    # shown yet loads it first; the selector moves once it arrives (or stays
+    # put if it can't be loaded: standby, another control running).
+    update_interval: 1s
+    lambda: |-
+      static const char *const DAYS[] = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"};
+      return std::string(DAYS[id(cal_shown) >= 0 && id(cal_shown) < 7 ? id(cal_shown) : 0]);
+    set_action:
+      - lambda: |-
+          static const char *const DAYS[] = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"};
+          int i = 0;
+          while (i < 7 && x != DAYS[i]) i++;
+          if (i == 7) return;
+          int h, m;
+          if (id(tap).cal_time(i + 1, 0, h, m)) { id(cal_shown) = i; id(cal_pending) = -1; return; }
+          if (id(tap).show_cal_day(i + 1)) { id(cal_pending) = i; return; }
+          ESP_LOGW("calendar", "Can't load day %d now", i + 1);
+
+datetime:
+  - platform: template
+    name: "Time 1 on"
+    type: time
+    icon: mdi:calendar-clock
+    update_interval: 2s
+    lambda: |-
+      int h, m;
+      if (!id(tap).cal_time(id(cal_shown) + 1, 0, h, m)) return {};
+      ESPTime t{};
+      t.hour = h;
+      t.minute = m;
+      t.second = 0;
+      return t;
+    set_action:
+      - lambda: id(tap).set_cal_time(id(cal_shown) + 1, 0, x.hour, x.minute);
+  - platform: template
+    name: "Time 1 off"
+    type: time
+    icon: mdi:calendar-clock
+    update_interval: 2s
+    lambda: |-
+      int h, m;
+      if (!id(tap).cal_time(id(cal_shown) + 1, 1, h, m)) return {};
+      ESPTime t{};
+      t.hour = h;
+      t.minute = m;
+      t.second = 0;
+      return t;
+    set_action:
+      - lambda: id(tap).set_cal_time(id(cal_shown) + 1, 1, x.hour, x.minute);
+  - platform: template
+    name: "Time 2 on"
+    type: time
+    icon: mdi:calendar-clock
+    update_interval: 2s
+    lambda: |-
+      int h, m;
+      if (!id(tap).cal_time(id(cal_shown) + 1, 2, h, m)) return {};
+      ESPTime t{};
+      t.hour = h;
+      t.minute = m;
+      t.second = 0;
+      return t;
+    set_action:
+      - lambda: id(tap).set_cal_time(id(cal_shown) + 1, 2, x.hour, x.minute);
+  - platform: template
+    name: "Time 2 off"
+    type: time
+    icon: mdi:calendar-clock
+    update_interval: 2s
+    lambda: |-
+      int h, m;
+      if (!id(tap).cal_time(id(cal_shown) + 1, 3, h, m)) return {};
+      ESPTime t{};
+      t.hour = h;
+      t.minute = m;
+      t.second = 0;
+      return t;
+    set_action:
+      - lambda: id(tap).set_cal_time(id(cal_shown) + 1, 3, x.hour, x.minute);
+
+button:
+  - platform: template
+    name: "Read calendar"
+    icon: mdi:calendar-sync
+    on_press:
+      - lambda: id(tap).read_calendar();
+  - platform: template
+    name: "Sync clock"
+    icon: mdi:clock-check-outline
+    on_press:
+      - lambda: |-
+          auto t = id(ha_time).now();
+          if (!t.is_valid()) { ESP_LOGW("clock", "No time from Home Assistant yet"); return; }
+          id(tap).set_clock(t.year % 100, t.month, t.day_of_month, t.hour, t.minute);
+
+switch:
+  # Config only (doesn't touch the machine), so restoring it at boot is fine.
+  - platform: template
+    name: "Auto clock sync"
+    id: clock_auto
+    icon: mdi:clock-sync
+    entity_category: config
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
+  - platform: template
+    name: "Calendar"
+    icon: mdi:calendar-check
+    # Never act at boot.
+    restore_mode: DISABLED
+    lambda: |-
+      int v = id(tap).calendar_on();
+      if (v >= 0) return v != 0;
+      if (id(cal_saved) < 0) return {};
+      return id(cal_saved) != 0;
+    turn_on_action:
+      - lambda: id(tap).set_calendar(true);
+    turn_off_action:
+      - lambda: id(tap).set_calendar(false);
+  - platform: template
+    name: "Time 1 enabled"
+    icon: mdi:calendar-clock
+    restore_mode: DISABLED
+    lambda: |-
+      int v = id(tap).cal_enabled(id(cal_shown) + 1, 0);
+      if (v < 0) return {};
+      return v != 0;
+    turn_on_action:
+      - lambda: id(tap).set_cal_enabled(id(cal_shown) + 1, 0, true);
+    turn_off_action:
+      - lambda: id(tap).set_cal_enabled(id(cal_shown) + 1, 0, false);
+  - platform: template
+    name: "Time 2 enabled"
+    icon: mdi:calendar-clock
+    restore_mode: DISABLED
+    lambda: |-
+      int v = id(tap).cal_enabled(id(cal_shown) + 1, 1);
+      if (v < 0) return {};
+      return v != 0;
+    turn_on_action:
+      - lambda: id(tap).set_cal_enabled(id(cal_shown) + 1, 1, true);
+    turn_off_action:
+      - lambda: id(tap).set_cal_enabled(id(cal_shown) + 1, 1, false);
+  - platform: template
+    name: "Power"
+    # Never act at boot: the default restore mode would switch it off.
+    restore_mode: DISABLED
+    icon: mdi:power
+    lambda: |-
+      int p = id(tap).page();
+      if (p < 0) return {};
+      return p != 1;
+    turn_on_action:
+      - lambda: id(tap).set_power(true);
+    turn_off_action:
+      - lambda: id(tap).set_power(false);
+  - platform: template
+    name: "Steam boiler"
+    # Never act at boot: the default restore mode would switch it off.
+    restore_mode: DISABLED
+    icon: mdi:kettle-steam-outline
+    lambda: |-
+      int v = id(tap).steam_boiler_on();
+      if (v >= 0) return v != 0;
+      if (id(boiler_saved) < 0) return {};
+      return id(boiler_saved) != 0;
+    turn_on_action:
+      - lambda: id(tap).set_steam_boiler(true);
+    turn_off_action:
+      - lambda: id(tap).set_steam_boiler(false);
+  - platform: template
+    name: "Eco mode"
+    # Never act at boot: the default restore mode would switch it off.
+    restore_mode: DISABLED
+    icon: mdi:leaf
+    lambda: |-
+      if (id(tap).vp_known(0x1101)) return id(tap).vp_value(0x1101) != 0;
+      if (id(eco_saved) < 0) return {};
+      return id(eco_saved) != 0;
+    turn_on_action:
+      - lambda: id(tap).set_eco(true, id(eco_saved));
+    turn_off_action:
+      - lambda: id(tap).set_eco(false, id(eco_saved));
+

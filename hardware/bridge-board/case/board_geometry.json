@@ -1,0 +1,721 @@
+{
+ "board": {
+  "w": 100.1,
+  "h": 55.1
+ },
+ "parts": {
+  "H4": {
+   "value": "MountingHole_3.2mm_M3",
+   "footprint": "MountingHole_3.2mm_M3",
+   "at": [
+    90.05,
+    3.55
+   ],
+   "rot": 0.0,
+   "courtyard": [
+    86.56,
+    0.05,
+    93.54,
+    7.05
+   ],
+   "pads": [
+    [
+     "",
+     90.05,
+     3.55,
+     3.2
+    ]
+   ]
+  },
+  "D4": {
+   "value": "red: status",
+   "footprint": "LED_0603_1608Metric",
+   "at": [
+    71.75,
+    13.94
+   ],
+   "rot": 180.0,
+   "courtyard": [
+    70.23,
+    13.16,
+    73.27,
+    14.72
+   ],
+   "pads": 2
+  },
+  "D5": {
+   "value": "1 A Schottky",
+   "footprint": "D_SOD-123",
+   "at": [
+    36.25,
+    9.05
+   ],
+   "rot": 180.0,
+   "courtyard": [
+    33.86,
+    7.86,
+    38.64,
+    10.24
+   ],
+   "pads": 2
+  },
+  "H1": {
+   "value": "MountingHole_3.2mm_M3",
+   "footprint": "MountingHole_3.2mm_M3",
+   "at": [
+    3.55,
+    3.55
+   ],
+   "rot": 0.0,
+   "courtyard": [
+    0.06,
+    0.05,
+    7.04,
+    7.05
+   ],
+   "pads": [
+    [
+     "",
+     3.55,
+     3.55,
+     3.2
+    ]
+   ]
+  },
+  "D2": {
+   "value": "amber: ESP in line",
+   "footprint": "LED_0603_1608Metric",
+   "at": [
+    25.45,
+    42.85
+   ],
+   "rot": 180.0,
+   "courtyard": [
+    23.92,
+    42.08,
+    26.97,
+    43.62
+   ],
+   "pads": 2
+  },
+  "J7": {
+   "value": "I2C on JST-PH: level sensor, 1 m cable",
+   "footprint": "JST_PH_S4B-PH-SM4-TB_1x04-1MP_P2.00mm_Horizontal",
+   "at": [
+    94.91,
+    41.05
+   ],
+   "rot": 90.0,
+   "courtyard": [
+    89.77,
+    34.4,
+    100.05,
+    47.7
+   ],
+   "pads": 6
+  },
+  "J1": {
+   "value": "USB-A socket: MACHINE",
+   "footprint": "USB_A_Receptacle_GCT_USB1046",
+   "at": [
+    5.5,
+    15.05
+   ],
+   "rot": -90.0,
+   "courtyard": [
+    -1.78,
+    7.25,
+    14.8,
+    22.84
+   ],
+   "pads": 8
+  },
+  "SW2": {
+   "value": "RESET",
+   "footprint": "SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010",
+   "at": [
+    35.65,
+    53.05
+   ],
+   "rot": 0.0,
+   "courtyard": [
+    32.77,
+    50.95,
+    38.52,
+    55.39
+   ],
+   "pads": [
+    [
+     "",
+     33.525,
+     53.05,
+     0.9
+    ],
+    [
+     "",
+     37.775,
+     53.05,
+     0.9
+    ],
+    [
+     "1",
+     34.425,
+     52.15,
+     0.0
+    ],
+    [
+     "1",
+     36.875,
+     52.15,
+     0.0
+    ],
+    [
+     "2",
+     35.65,
+     52.15,
+     0.0
+    ],
+    [
+     "MP",
+     33.8,
+     54.1,
+     0.0
+    ],
+    [
+     "MP",
+     37.5,
+     54.1,
+     0.0
+    ]
+   ]
+  },
+  "JP4": {
+   "value": "MACHINE GND",
+   "footprint": "SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm",
+   "at": [
+    31.05,
+    12.55
+   ],
+   "rot": 0.0,
+   "courtyard": [
+    29.36,
+    11.25,
+    32.74,
+    13.84
+   ],
+   "pads": 2
+  },
+  "JP3": {
+   "value": "MACHINE PWR",
+   "footprint": "SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm",
+   "at": [
+    31.05,
+    9.05
+   ],
+   "rot": 0.0,
+   "courtyard": [
+    29.36,
+    7.75,
+    32.74,
+    10.34
+   ],
+   "pads": 2
+  },
+  "FID3": {
+   "value": "Fiducial_1mm_Mask2mm",
+   "footprint": "Fiducial_1mm_Mask2mm",
+   "at": [
+    13.05,
+    6.25
+   ],
+   "rot": 0.0,
+   "courtyard": [
+    11.75,
+    4.95,
+    14.34,
+    7.55
+   ],
+   "pads": 1
+  },
+  "FID1": {
+   "value": "Fiducial_1mm_Mask2mm",
+   "footprint": "Fiducial_1mm_Mask2mm",
+   "at": [
+    6.05,
+    47.25
+   ],
+   "rot": 0.0,
+   "courtyard": [
+    4.75,
+    45.95,
+    7.34,
+    48.55
+   ],
+   "pads": 1
+  },
+  "FID2": {
+   "value": "Fiducial_1mm_Mask2mm",
+   "footprint": "Fiducial_1mm_Mask2mm",
+   "at": [
+    84.65,
+    45.05
+   ],
+   "rot": 0.0,
+   "courtyard": [
+    83.35,
+    43.75,
+    85.94,
+    46.35
+   ],
+   "pads": 1
+  },
+  "J2": {
+   "value": "USB-A socket: DISPLAY",
+   "footprint": "USB_A_Receptacle_GCT_USB1046",
+   "at": [
+    5.5,
+    33.05
+   ],
+   "rot": -90.0,
+   "courtyard": [
+    -1.78,
+    25.25,
+    14.8,
+    40.84
+   ],
+   "pads": 8
+  },
+  "D3": {
+   "value": "green: ESP power",
+   "footprint": "LED_0603_1608Metric",
+   "at": [
+    55.25,
+    37.35
+   ],
+   "rot": 180.0,
+   "courtyard": [
+    53.73,
+    36.58,
+    56.77,
+    38.12
+   ],
+   "pads": 2
+  },
+  "J6": {
+   "value": "I2C (Qwiic): spare",
+   "footprint": "JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal",
+   "at": [
+    88.65,
+    51.75
+   ],
+   "rot": 0.0,
+   "courtyard": [
+    84.7,
+    48.42,
+    92.59,
+    55.08
+   ],
+   "pads": 6
+  },
+  "SW1": {
+   "value": "AUTO / BYPASS",
+   "footprint": "SW_DPDT_CK_JS202011JCQN",
+   "at": [
+    13.05,
+    51.05
+   ],
+   "rot": 0.0,
+   "courtyard": [
+    8.25,
+    48.76,
+    17.84,
+    53.34
+   ],
+   "pads": [
+    [
+     "1",
+     10.55,
+     49.85,
+     0.0
+    ],
+    [
+     "2",
+     13.05,
+     49.85,
+     0.0
+    ],
+    [
+     "3",
+     15.55,
+     49.85,
+     0.0
+    ],
+    [
+     "4",
+     10.55,
+     52.25,
+     0.0
+    ],
+    [
+     "5",
+     13.05,
+     52.25,
+     0.0
+    ],
+    [
+     "6",
+     15.55,
+     52.25,
+     0.0
+    ]
+   ]
+  },
+  "J9": {
+   "value": "Expansion: screen (SPI), sensors",
+   "footprint": "PinHeader_1x12_P2.54mm_Horizontal",
+   "at": [
+    96.01,
+    4.05
+   ],
+   "rot": 0.0,
+   "courtyard": [
+    94.2,
+    2.23,
+    106.59,
+    33.8
+   ],
+   "pads": [
+    [
+     "1",
+     96.01,
+     4.05,
+     1.0
+    ],
+    [
+     "2",
+     96.01,
+     6.59,
+     1.0
+    ],
+    [
+     "3",
+     96.01,
+     9.13,
+     1.0
+    ],
+    [
+     "4",
+     96.01,
+     11.67,
+     1.0
+    ],
+    [
+     "5",
+     96.01,
+     14.21,
+     1.0
+    ],
+    [
+     "6",
+     96.01,
+     16.75,
+     1.0
+    ],
+    [
+     "7",
+     96.01,
+     19.29,
+     1.0
+    ],
+    [
+     "8",
+     96.01,
+     21.83,
+     1.0
+    ],
+    [
+     "9",
+     96.01,
+     24.37,
+     1.0
+    ],
+    [
+     "10",
+     96.01,
+     26.91,
+     1.0
+    ],
+    [
+     "11",
+     96.01,
+     29.45,
+     1.0
+    ],
+    [
+     "12",
+     96.01,
+     31.99,
+     1.0
+    ]
+   ]
+  },
+  "J3": {
+   "value": "USB-C: POWER IN",
+   "footprint": "USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+   "at": [
+    61.05,
+    51.86
+   ],
+   "rot": 0.0,
+   "courtyard": [
+    55.68,
+    46.55,
+    66.42,
+    56.05
+   ],
+   "pads": 22
+  },
+  "D1": {
+   "value": "green: machine 5 V",
+   "footprint": "LED_0603_1608Metric",
+   "at": [
+    25.45,
+    45.05
+   ],
+   "rot": 180.0,
+   "courtyard": [
+    23.92,
+    44.27,
+    26.97,
+    45.83
+   ],
+   "pads": 2
+  },
+  "J4": {
+   "value": "USB-C: TABLET",
+   "footprint": "USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+   "at": [
+    44.05,
+    51.86
+   ],
+   "rot": 0.0,
+   "courtyard": [
+    38.68,
+    46.55,
+    49.42,
+    56.05
+   ],
+   "pads": 22
+  },
+  "H2": {
+   "value": "MountingHole_3.2mm_M3",
+   "footprint": "MountingHole_3.2mm_M3",
+   "at": [
+    3.55,
+    51.55
+   ],
+   "rot": 0.0,
+   "courtyard": [
+    0.06,
+    48.05,
+    7.04,
+    55.05
+   ],
+   "pads": [
+    [
+     "",
+     3.55,
+     51.55,
+     3.2
+    ]
+   ]
+  },
+  "U6": {
+   "value": "ESP32-S3-WROOM-1-N16R8",
+   "footprint": "ESP32-S3-WROOM-1",
+   "at": [
+    56.05,
+    12.85
+   ],
+   "rot": 0.0,
+   "courtyard": [
+    32.01,
+    -14.95,
+    80.09,
+    26.34
+   ],
+   "pads": 50
+  },
+  "SW3": {
+   "value": "BOOT",
+   "footprint": "SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010",
+   "at": [
+    52.55,
+    53.05
+   ],
+   "rot": 0.0,
+   "courtyard": [
+    49.67,
+    50.95,
+    55.42,
+    55.39
+   ],
+   "pads": [
+    [
+     "",
+     50.425,
+     53.05,
+     0.9
+    ],
+    [
+     "",
+     54.675,
+     53.05,
+     0.9
+    ],
+    [
+     "1",
+     51.325,
+     52.15,
+     0.0
+    ],
+    [
+     "1",
+     53.775,
+     52.15,
+     0.0
+    ],
+    [
+     "2",
+     52.55,
+     52.15,
+     0.0
+    ],
+    [
+     "MP",
+     50.7,
+     54.1,
+     0.0
+    ],
+    [
+     "MP",
+     54.4,
+     54.1,
+     0.0
+    ]
+   ]
+  },
+  "J5": {
+   "value": "I2C (Qwiic)",
+   "footprint": "JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal",
+   "at": [
+    80.65,
+    51.75
+   ],
+   "rot": 0.0,
+   "courtyard": [
+    76.7,
+    48.42,
+    84.59,
+    55.08
+   ],
+   "pads": 6
+  },
+  "J8": {
+   "value": "UART0: GND TX RX",
+   "footprint": "PinHeader_1x03_P2.54mm_Horizontal",
+   "at": [
+    74.63,
+    51.01
+   ],
+   "rot": -90.0,
+   "courtyard": [
+    67.73,
+    49.2,
+    76.45,
+    61.59
+   ],
+   "pads": [
+    [
+     "1",
+     74.63,
+     51.01,
+     1.0
+    ],
+    [
+     "2",
+     72.09,
+     51.01,
+     1.0
+    ],
+    [
+     "3",
+     69.55,
+     51.01,
+     1.0
+    ]
+   ]
+  },
+  "H3": {
+   "value": "MountingHole_3.2mm_M3",
+   "footprint": "MountingHole_3.2mm_M3",
+   "at": [
+    96.55,
+    51.55
+   ],
+   "rot": 0.0,
+   "courtyard": [
+    93.06,
+    48.05,
+    100.04,
+    55.05
+   ],
+   "pads": [
+    [
+     "",
+     96.55,
+     51.55,
+     3.2
+    ]
+   ]
+  },
+  "D6": {
+   "value": "BAT54S",
+   "footprint": "SOT-23",
+   "at": [
+    17.35,
+    36.65
+   ],
+   "rot": 90.0,
+   "courtyard": [
+    15.61,
+    34.67,
+    19.09,
+    38.62
+   ],
+   "pads": 3
+  }
+ },
+ "holes": [
+  [
+   90.05,
+   3.55,
+   3.2
+  ],
+  [
+   3.55,
+   3.55,
+   3.2
+  ],
+  [
+   3.55,
+   51.55,
+   3.2
+  ],
+  [
+   96.55,
+   51.55,
+   3.2
+  ]
+ ]
+}
